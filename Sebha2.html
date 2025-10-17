@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>صدقة جارية لي ولكم </title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      background-color: #f3f3f3;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    #count {
+      font-size: 60px;
+      margin: 20px;
+      color: #27ae60;
+    }
+    #zikr {
+      font-size: 28px;
+      color: #8e44ad;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tasbeeh {
+      background-color: #3498db;
+      color: white;
+    }
+    .reset {
+      background-color: #e74c3c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1> صدقة جارية لي لكم   </h1>
+  <div id="zikr">استغفر الله العظيم وأتوب إليه</div>
+  <div id="count">0</div>
+  <button class="tasbeeh" onclick="increment()">سبح</button>
+  <button class="reset" onclick="reset()">إعادة</button>
+
+  <script>
+    let count = 0;
+    let zikrIndex = 0;
+
+    const zikrList = [
+      "استغفر الله العظيم وأتوب إليه",
+      "سبحان الله العظيم",
+      "الحمد لله حمدا كثيرًا طيبًا",
+      "الله أكبر",
+      "اللهم صلِّ على محمد وعلى آله وصحبه أجمعين"
+    ];function increment() {
+      count++;
+      document.getElementById("count").textContent = count;
+
+      if (count >= 33) {
+        count = 0;
+        zikrIndex = (zikrIndex + 1) % zikrList.length;
+        document.getElementById("zikr").textContent = zikrList[zikrIndex];
+        document.getElementById("count").textContent = count;
+
+        if (navigator.vibrate) {
+          navigator.vibrate(200);
+        }
+      }
+    }
+
+    function reset() {
+      count = 0;
+      zikrIndex = 0;
+      document.getElementById("count").textContent = count;
+      document.getElementById("zikr").textContent = zikrList[0];
+    }
+  </script>
+</body>
+</html>
+```
